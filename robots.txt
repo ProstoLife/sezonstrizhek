@@ -1,0 +1,103 @@
+# robots.txt — студия «Сезон новых стрижек», Барнаул
+# Этот файл читают роботы поисковиков и нейросетей, когда заходят на сайт.
+# Он говорит им, что можно смотреть. Составлен 15.08.2026 направлением 07-SEO.
+#
+# ВАЖНО ПРИ ЗАПУСКЕ: если домен будет не sezonstrizhek.ru — поменять
+# последнюю строку (Sitemap) на реальный адрес. Больше здесь менять нечего.
+
+# ── Все роботы: заходите, смотрите весь сайт ──
+User-agent: *
+Allow: /
+
+# Служебные файлы, которых в поиске быть не должно
+Disallow: /stripped.html
+Disallow: /*.md$
+
+# ── Поисковики: наши главные источники клиентов ──
+User-agent: YandexBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Bing — через него ищет ChatGPT, когда человека интересуют местные услуги
+User-agent: bingbot
+Allow: /
+
+# ── Нейроответы Яндекса: Алиса и Нейро ──
+# YandexAdditional — разрешение показывать наши страницы в ответах Алисы.
+# Это не обычный робот, а отдельный признак: без него сайт останется
+# в поиске Яндекса, но из нейроответов выпадет. Общее правило
+# «User-agent: *» его НЕ покрывает — нужны отдельные секции по имени.
+# Добавлено 19.09.2026.
+
+User-agent: YandexAdditional
+Allow: /
+
+User-agent: YandexAdditionalBot
+Allow: /
+
+# ── Роботы нейросетей ──
+# Пускаем их специально: когда человек спрашивает у ChatGPT, Яндекс Нейро
+# или Gemini «где подстричься в Барнауле», ответ собирается с сайтов,
+# к которым у робота был доступ. Закрытый сайт в такой ответ не попадёт.
+
+# OpenAI — ChatGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Google — Gemini и ответы-подсказки в поиске
+User-agent: Google-Extended
+Allow: /
+
+# Anthropic — Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity — поисковая нейросеть
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Apple — Siri и Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# DuckDuckGo AI
+User-agent: DuckAssistBot
+Allow: /
+
+# Common Crawl — открытая база, из неё учится большинство нейросетей
+User-agent: CCBot
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+
+# ── Карта сайта: список всех наших страниц ──
+Sitemap: https://sezonstrizhek.ru/sitemap.xml
